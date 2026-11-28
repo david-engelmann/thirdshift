@@ -26,8 +26,8 @@ use std::path::Path;
 use common::{run_cli, temp_dir};
 use thirdshift::pyjson::{self, Value};
 
-const EXPECTED_CASES: usize = 2257;
-const EXPECTED_ORACLE_CASES: usize = 2068;
+const EXPECTED_CASES: usize = 2281;
+const EXPECTED_ORACLE_CASES: usize = 2092;
 const EXPECTED_CLAP_CASES: usize = 189;
 
 fn string(value: &Value) -> &str {
