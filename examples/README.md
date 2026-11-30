@@ -15,9 +15,9 @@ Every file here is synthetic and written for this repo. The output files are wha
 |---|---|
 | [brief.md](brief.md), [brief.json](brief.json) | `./target/debug/thirdshift brief --backlog examples/backlog.json --md brief.md --json brief.json` |
 | [windowed-brief.md](windowed-brief.md), [windowed-brief.json](windowed-brief.json) | `./target/debug/thirdshift brief --backlog examples/backlog.json --window-seconds 4 --md windowed-brief.md --json windowed-brief.json` |
-| [resolved.json](resolved.json) | `./target/debug/thirdshift resolve --brief examples/brief.json --resolutions examples/resolutions.json` |
-| [windowed-resolved.json](windowed-resolved.json) | `./target/debug/thirdshift resolve --brief examples/windowed-brief.json --resolutions examples/resolutions.json` |
-| [carried-backlog.json](carried-backlog.json) | `./target/debug/thirdshift carry --backlog examples/backlog.json --brief examples/windowed-brief.json --out carried.json` |
+| [resolved.json](resolved.json) | `./target/debug/thirdshift resolve --brief examples/brief.json --resolutions examples/resolutions.json > resolved.json` |
+| [windowed-resolved.json](windowed-resolved.json) | `./target/debug/thirdshift resolve --brief examples/windowed-brief.json --resolutions examples/resolutions.json > windowed-resolved.json` |
+| [carried-backlog.json](carried-backlog.json) | `./target/debug/thirdshift carry --backlog examples/backlog.json --brief examples/windowed-brief.json --out carried-backlog.json` |
 
 Without a window, only the task marked to fail is unfinished. With a four second window, the last task is also left unstarted, so the carried backlog holds two tasks.
 

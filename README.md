@@ -101,9 +101,9 @@ Task 3 is marked to fail in the backlog, so the brief records it as unfinished w
 | thirdshift does | thirdshift does not |
 |---|---|
 | Read a backlog of tasks from one JSON file and work it through built-in synthetic workers | Launch or call a real agent, model, or remote service |
-| Claim each task for one worker under a lease timed by an injected clock | Read wall time or sleep to wait out a lease |
+| Claim each task it starts for one worker under a lease timed by an injected clock | Read wall time or sleep to wait out a lease |
 | Record every task once, as finished with its output or unfinished with its reason | Drop a task or record it twice |
-| Queue a decision with approve and reject for each decision task | Answer a decision for the operator |
+| Queue a decision with approve and reject for each decision task that starts | Answer a decision for the operator |
 | Fold the operator's resolutions into the brief and print the resolved record | Change the run history while it folds them in |
 | Write a carried backlog holding exactly the unfinished tasks | Start the next shift by itself |
 | Refuse a malformed or unreadable file with one error line and exit code 2 | Write a partial record or brief from a refused file |

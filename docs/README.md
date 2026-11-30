@@ -36,7 +36,7 @@ The workers are built in and synthetic. They exist so the queue, the claims, the
 
 The runner registers its workers, stocks the queue, and hands out tasks only through claims. A claim holds a task for exactly one worker under a lease, and the lease expires on a clock the caller injects, never on wall time. A worker that asks for work when nothing is left raises a stockout, which the record counts rather than hiding.
 
-Every task in the backlog appears exactly once in the run record, as finished with its output or unfinished with a reason, and the counts add up to the size of the backlog. Lists are ordered by task id and no wall time is recorded, so the same backlog always gives byte identical output.
+Every task in the backlog appears exactly once in the run record, as finished with its output or unfinished with a reason, and the counts add up to the size of the backlog. Lists are ordered by task id and no wall time is recorded, so the same backlog with the same options always gives byte identical output.
 
 ### The run window
 
