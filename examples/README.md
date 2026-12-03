@@ -29,3 +29,5 @@ diff brief.md examples/brief.md
 ```
 
 The diff prints nothing when they match.
+
+A captured picture of the windowed brief, the first run on the README, lives in [../docs/media/thirdshift-windowed-brief-light.svg](../docs/media/thirdshift-windowed-brief-light.svg), with a dark partner beside it.

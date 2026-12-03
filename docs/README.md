@@ -4,6 +4,23 @@ Thirdshift works one shift of agent tasks to a full record. The operator stocks 
 
 [CONTRACT.md](../CONTRACT.md) is the specification. This page is a reader's guide to it, and where the two differ the contract wins.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/thirdshift-windowed-brief-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/thirdshift-windowed-brief-light.svg">
+    <img alt="thirdshift morning brief of examples/backlog.json with a four second window, captured from the first run" src="media/thirdshift-windowed-brief-light.svg" width="984">
+  </picture>
+</p>
+
+## In this tree
+
+| Document | What it covers |
+|---|---|
+| This page | The backlog, run record, brief, resolutions and carried backlog, the run window, the five commands, and the exit codes |
+| [../examples/README.md](../examples/README.md) | Every committed input and output, and the command that writes or reads it |
+| [media/thirdshift-windowed-brief-light.svg](media/thirdshift-windowed-brief-light.svg) | Captured output of `./target/debug/thirdshift brief --backlog examples/backlog.json --window-seconds 4`, the first run |
+| [../CONTRACT.md](../CONTRACT.md) | The specification every behaviour is held to |
+
 ## One shift, end to end
 
 ```

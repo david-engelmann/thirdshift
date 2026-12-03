@@ -94,6 +94,14 @@ cargo build --quiet
 - unstarted 1
 ```
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/thirdshift-windowed-brief-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/thirdshift-windowed-brief-light.svg">
+    <img alt="thirdshift morning brief of examples/backlog.json with a four second window, captured from the command above" src="docs/media/thirdshift-windowed-brief-light.svg" width="984">
+  </picture>
+</p>
+
 Task 3 is marked to fail in the backlog, so the brief records it as unfinished with the worker's reason, and task 4 is a decision task, so it finishes by queueing a decision for the operator.
 
 ## Scope and boundaries
@@ -123,6 +131,7 @@ These tools sit beside thirdshift in the same fleet operations group. Each one r
 
 - [How thirdshift works](docs/README.md) covers the backlog, run record, brief, resolutions and carried backlog files, the run window, the five commands, and the exit codes.
 - [examples/](examples/README.md) lists every committed file and the command that writes or reads it.
+- [docs/media/](docs/media/thirdshift-windowed-brief-light.svg) holds a captured run of the windowed brief command shown above.
 - [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
 
 ## Install
