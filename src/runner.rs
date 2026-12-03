@@ -332,8 +332,13 @@ fn prepare_entry(entry: &Value, seen_ids: &mut HashSet<String>) -> (Option<Value
 pub struct RunOptions<'a> {
     /// The workers registered for the run, defaulting to worker-1 and worker-2.
     pub worker_ids: Vec<String>,
-    /// An injected clock used when the run builds its own queue. Ignored
-    /// when `queue` is given.
+    /// An injected clock for the run's own timing: the start time, the
+    /// window check, the advance after each item, and the window's
+    /// elapsed seconds. When `queue` is also given, this clock still
+    /// drives that timing, while the queue's claims and lease expiry
+    /// keep using the queue's own clock. When absent, the run times
+    /// itself on the queue's clock. When the run builds its own queue,
+    /// the queue is built on this clock.
     pub clock: Option<Rc<dyn Clock>>,
     /// An existing queue to work in place. When absent, the run builds one
     /// from `clock` or a fresh `FakeClock`.

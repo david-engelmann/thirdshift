@@ -43,7 +43,7 @@ A backlog is a JSON object with a `tasks` list. Each task has an id, a title, a 
 |---|---|
 | `work` | Finishes the task and produces an output line, `completed <id>` |
 | `fail` | Leaves the task unfinished with the reason `stub worker could not complete this task` |
-| `decision` | Finishes the task by queueing a decision with the task's question and the answers approve and reject |
+| `decision` | Finishes the task by queueing a decision with the task's question, or its title when the question is empty, and the answers approve and reject |
 
 The workers are built in and synthetic. They exist so the queue, the claims, the record and the brief can be exercised end to end, and they never call out to a real agent.
 
@@ -93,7 +93,7 @@ A run record entry carries no kind and no question, so the next backlog cannot b
 | Status | Meaning |
 |---|---|
 | 0 | The command did its work and printed or wrote its document |
-| 2 | A refusal or a malformed invocation, with one error line on standard error |
+| 2 | A refusal, with one error line on standard error, or a malformed invocation such as a missing required argument, with the argument error and a usage line on standard error |
 | 1 or 120 | An output that could not be written or flushed, or an input file nested too deep to read |
 
 ```console
