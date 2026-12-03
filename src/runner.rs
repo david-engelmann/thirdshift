@@ -9,8 +9,10 @@ use crate::pyjson::{self, Value};
 use crate::queue::{QueueError, ValueError, WorkQueue};
 use crate::reading::{READER_MAX_DEPTH, ReadError, read_json_file};
 
+/// The lease each run claim is given, in seconds.
 pub const LEASE_SECONDS: f64 = 30.0;
 
+/// The unfinished reason recorded for a task the window left unstarted.
 pub const WINDOW_CLOSED_REASON: &str = "the window closed before this item was started";
 
 const WINDOW_MESSAGE: &str = "window must be a non-negative number of seconds";
@@ -22,8 +24,11 @@ const WINDOW_MESSAGE: &str = "window must be a non-negative number of seconds";
 /// refused with the same validation error as any other bad window.
 #[derive(Clone, Debug)]
 pub enum WindowValue {
+    /// A window given as a machine float.
     Float(f64),
+    /// A window given as a signed machine integer.
     Int(i64),
+    /// A window given as an unsigned machine integer.
     UInt(u64),
     /// The decimal text of an integer too large for a machine int.
     BigInt(String),
@@ -92,8 +97,11 @@ fn validate_window(window: Option<WindowValue>) -> Result<Option<f64>, ValueErro
 /// The ways a run can be refused, named after the Python exceptions.
 #[derive(Debug, thiserror::Error)]
 pub enum RunError {
+    /// A validation failure, such as a bad window or a non-empty backlog
+    /// with no workers.
     #[error("{0}")]
     Value(ValueError),
+    /// A queue refusal during the run.
     #[error("{0}")]
     Queue(QueueError),
 }
@@ -171,6 +179,7 @@ pub fn parse_backlog_entries(data: Value) -> Result<Vec<Value>, BacklogError> {
     }
 }
 
+/// Read a backlog file and return its raw task entries.
 pub fn read_backlog_file(path: &Path) -> Result<Vec<Value>, ReadError<BacklogError>> {
     read_json_file(
         path,
@@ -321,10 +330,17 @@ fn prepare_entry(entry: &Value, seen_ids: &mut HashSet<String>) -> (Option<Value
 /// clock to a fresh FakeClock when neither a clock nor a queue is
 /// given, and the advance per item to one second.
 pub struct RunOptions<'a> {
+    /// The workers registered for the run, defaulting to worker-1 and worker-2.
     pub worker_ids: Vec<String>,
+    /// An injected clock used when the run builds its own queue. Ignored
+    /// when `queue` is given.
     pub clock: Option<Rc<dyn Clock>>,
+    /// An existing queue to work in place. When absent, the run builds one
+    /// from `clock` or a fresh `FakeClock`.
     pub queue: Option<&'a mut WorkQueue>,
+    /// Seconds the run clock advances after each item, defaulting to one.
     pub advance_per_item: f64,
+    /// An optional run window on the run's own clock.
     pub window: Option<WindowValue>,
 }
 

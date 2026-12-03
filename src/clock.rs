@@ -7,7 +7,11 @@ use std::time::{SystemTime, UNIX_EPOCH};
 /// accident. Advancing is part of the surface because the runner
 /// moves the run clock as it works.
 pub trait Clock {
+    /// The current time on this clock, in seconds.
     fn now(&self) -> f64;
+    /// Advance this clock by `seconds` and return the time afterwards.
+    /// A wall clock cannot move, so `SystemClock` ignores the argument
+    /// and returns the current time.
     fn advance(&self, seconds: f64) -> f64;
 }
 
@@ -34,6 +38,7 @@ pub struct FakeClock {
 }
 
 impl FakeClock {
+    /// A clock that starts at `start` seconds and moves only when advanced.
     pub fn new(start: f64) -> FakeClock {
         FakeClock {
             now: Cell::new(start),

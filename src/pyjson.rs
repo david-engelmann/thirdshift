@@ -18,14 +18,18 @@ use std::fmt;
 /// One JSON value as Python would carry it after json.loads.
 #[derive(Clone, Debug)]
 pub enum Value {
+    /// A JSON null.
     Null,
+    /// A JSON boolean.
     Bool(bool),
     /// An integer, held as its canonical decimal text so integers of
     /// any length survive exactly, as Python ints do.
     Int(String),
     /// A float. May be infinite or NaN, as a Python float may.
     Float(f64),
+    /// A JSON string.
     Str(String),
+    /// A JSON array.
     List(Vec<Value>),
     /// An object. Python dicts keep insertion order and this vector
     /// does the same, with at most one entry per key (a repeated key
@@ -35,18 +39,24 @@ pub enum Value {
 }
 
 impl Value {
+    /// An integer from a signed 64-bit value, held as canonical decimal text.
     pub fn int(value: i64) -> Value {
         Value::Int(value.to_string())
     }
 
+    /// An integer from an unsigned 64-bit value, held as canonical decimal text.
     pub fn uint(value: u64) -> Value {
         Value::Int(value.to_string())
     }
 
+    /// An integer from a `usize`, held as canonical decimal text.
     pub fn usize(value: usize) -> Value {
         Value::Int(value.to_string())
     }
 
+    /// An object from the given key-value pairs. Insertion order follows
+    /// the first appearance of each key, and a repeated key keeps its last
+    /// value, as a Python dict does.
     pub fn object(entries: Vec<(String, Value)>) -> Value {
         let mut out: Vec<(String, Value)> = Vec::new();
         for (key, value) in entries {
@@ -55,6 +65,8 @@ impl Value {
         Value::Object(out)
     }
 
+    /// The value for `key` when this is an object that holds it, otherwise
+    /// `None`.
     pub fn get(&self, key: &str) -> Option<&Value> {
         match self {
             Value::Object(entries) => entries
@@ -65,6 +77,8 @@ impl Value {
         }
     }
 
+    /// A mutable reference to the value for `key` when this is an object
+    /// that holds it, otherwise `None`.
     pub fn get_mut(&mut self, key: &str) -> Option<&mut Value> {
         match self {
             Value::Object(entries) => entries
@@ -75,6 +89,8 @@ impl Value {
         }
     }
 
+    /// Insert or replace `key` in an object. Panics if this value is not
+    /// an object.
     pub fn set(&mut self, key: &str, value: Value) {
         match self {
             Value::Object(entries) => set_key(entries, key.to_string(), value),
@@ -82,6 +98,7 @@ impl Value {
         }
     }
 
+    /// The array elements when this is a list, otherwise `None`.
     pub fn as_list(&self) -> Option<&Vec<Value>> {
         match self {
             Value::List(items) => Some(items),
@@ -89,6 +106,8 @@ impl Value {
         }
     }
 
+    /// A mutable view of the array elements when this is a list, otherwise
+    /// `None`.
     pub fn as_list_mut(&mut self) -> Option<&mut Vec<Value>> {
         match self {
             Value::List(items) => Some(items),
@@ -96,6 +115,7 @@ impl Value {
         }
     }
 
+    /// The string text when this is a string, otherwise `None`.
     pub fn as_str(&self) -> Option<&str> {
         match self {
             Value::Str(text) => Some(text),
@@ -103,6 +123,7 @@ impl Value {
         }
     }
 
+    /// True when this value is an object.
     pub fn is_object(&self) -> bool {
         matches!(self, Value::Object(_))
     }
@@ -452,6 +473,8 @@ fn python_shortest_digits(magnitude: f64) -> (Vec<u8>, i32) {
     }
 }
 
+/// Python's `repr` for a float, including `nan`, `inf`, `-inf`, and
+/// signed zero.
 pub fn py_float_repr(value: f64) -> String {
     if value.is_nan() {
         return "nan".to_string();
@@ -672,8 +695,10 @@ impl fmt::Display for Value {
 /// and the command line answers it with a different exit status.
 #[derive(Debug, thiserror::Error)]
 pub enum ParseError {
+    /// The text is not a JSON document.
     #[error("the text does not parse as a JSON document")]
     Syntax,
+    /// The document is nested past the reader ceiling.
     #[error("the document is nested too deeply")]
     TooDeep,
 }

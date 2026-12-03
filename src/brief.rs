@@ -6,6 +6,9 @@
 
 use crate::pyjson::{self, Value};
 
+/// Render the run record as the brief's JSON form, indented, with a
+/// trailing newline. The brief is the record itself, so the two forms
+/// cannot drift apart in what they show.
 pub fn brief_json(record: &Value) -> String {
     pyjson::dumps_indent2(record) + "\n"
 }
@@ -18,6 +21,7 @@ fn text(value: &Value) -> String {
     pyjson::py_str(value)
 }
 
+/// Render the run record as the morning brief in Markdown.
 pub fn brief_markdown(record: &Value) -> String {
     let mut lines: Vec<String> = vec![
         "# Morning brief".to_string(),

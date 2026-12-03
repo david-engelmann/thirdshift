@@ -35,15 +35,21 @@ pub enum QueueError {
 #[error("{0}")]
 pub struct ValueError(pub String);
 
+/// One backlog task the queue can hold.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Item {
+    /// The task identifier, unique in the queue.
     pub item_id: String,
+    /// The task title.
     pub title: String,
+    /// The task kind, `work`, `fail`, or `decision`.
     pub kind: String,
+    /// The question a decision task carries, empty for other kinds.
     pub question: String,
 }
 
 impl Item {
+    /// A work task with an empty question.
     pub fn new(item_id: &str, title: &str) -> Item {
         Item {
             item_id: item_id.to_string(),
@@ -53,6 +59,7 @@ impl Item {
         }
     }
 
+    /// The task as a JSON object with `id`, `title`, `kind`, and `question`.
     pub fn to_value(&self) -> Value {
         Value::object(vec![
             ("id".to_string(), Value::Str(self.item_id.clone())),
@@ -63,10 +70,14 @@ impl Item {
     }
 }
 
+/// An exclusive lease of one item to one worker.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Claim {
+    /// The claimed item.
     pub item_id: String,
+    /// The worker that holds the claim.
     pub worker_id: String,
+    /// The clock time at which the lease ends.
     pub expires_at: f64,
 }
 
@@ -79,12 +90,20 @@ pub type ClaimObserver = Rc<RefCell<Vec<(String, String)>>>;
 /// caller, so no lease ever reads the wall clock by accident. There
 /// is no way to build a queue without one.
 pub struct WorkQueue {
+    /// The injected clock every lease reads.
     pub clock: Rc<dyn Clock>,
+    /// The registered worker identifiers, in registration order.
     pub workers: Vec<String>,
+    /// The stocked items, keyed by identifier.
     pub items: HashMap<String, Item>,
+    /// The identifiers in enqueue order, including completed and claimed items.
     pub order: Vec<String>,
+    /// The live or not-yet-pruned claims, keyed by item identifier.
     pub claims: HashMap<String, Claim>,
+    /// Completed item identifiers mapped to their recorded outcome.
     pub done: HashMap<String, String>,
+    /// The number of stockouts recorded when a worker asked for work the
+    /// queue could not give.
     pub stockouts: u64,
     /// An observer hook the tests use to remember every claim, the
     /// same evidence a subclass that records claim calls leaves in
@@ -93,6 +112,7 @@ pub struct WorkQueue {
 }
 
 impl WorkQueue {
+    /// An empty queue that reads time from `clock`.
     pub fn new(clock: Rc<dyn Clock>) -> WorkQueue {
         WorkQueue {
             clock,
@@ -106,6 +126,7 @@ impl WorkQueue {
         }
     }
 
+    /// Register `worker_id` if it is not already registered, and return it.
     pub fn register_worker(&mut self, worker_id: &str) -> String {
         if !self.workers.iter().any(|w| w == worker_id) {
             self.workers.push(worker_id.to_string());
@@ -113,6 +134,7 @@ impl WorkQueue {
         worker_id.to_string()
     }
 
+    /// Stock `item` at the end of the order, or refuse a duplicate identifier.
     pub fn enqueue(&mut self, item: Item) -> Result<Item, QueueError> {
         if self.items.contains_key(&item.item_id) {
             return Err(QueueError::DuplicateItem(item.item_id.clone()));
@@ -143,6 +165,9 @@ impl WorkQueue {
         }
     }
 
+    /// Identifiers that are not completed and not under a live claim, in
+    /// enqueue order. Expired claims are treated as not live, and this read
+    /// does not prune them.
     pub fn pending_ids(&self) -> Vec<String> {
         self.order
             .iter()
@@ -151,6 +176,8 @@ impl WorkQueue {
             .collect()
     }
 
+    /// A JSON object with worker, stocked, deficit, stockout, and
+    /// stockouts_recorded counts.
     pub fn stock_report(&self) -> Value {
         let stocked = self.pending_ids().len();
         let workers = self.workers.len();
@@ -177,6 +204,9 @@ impl WorkQueue {
         Ok(())
     }
 
+    /// Claim `item_id` for `worker_id` for `lease_seconds`. Refuses a
+    /// non-positive lease, a missing or already completed item as a
+    /// stockout, or an item already under a live claim.
     pub fn claim(
         &mut self,
         item_id: &str,
@@ -206,6 +236,8 @@ impl WorkQueue {
         Ok(claim)
     }
 
+    /// Claim the first pending item for `worker_id`, or record a stockout
+    /// when none is pending.
     pub fn claim_next(&mut self, worker_id: &str, lease_seconds: f64) -> Result<Claim, QueueError> {
         Self::check_lease(lease_seconds)?;
         let pending = self.pending_ids();
@@ -216,6 +248,8 @@ impl WorkQueue {
         self.claim(&pending[0], worker_id, lease_seconds)
     }
 
+    /// Drop the claim if `worker_id` still holds it and the lease has not
+    /// expired, and return whether it was dropped.
     pub fn release(&mut self, item_id: &str, worker_id: &str) -> bool {
         self.prune_expired_claim(item_id);
         let held = match self.claims.get(item_id) {
@@ -229,6 +263,10 @@ impl WorkQueue {
         false
     }
 
+    /// Record `outcome` for an item this worker still holds under an
+    /// unexpired lease, and drop the claim. Refuses a missing claim, a
+    /// claim held by another worker, or an expired lease, and leaves
+    /// state unchanged.
     pub fn complete(
         &mut self,
         item_id: &str,
