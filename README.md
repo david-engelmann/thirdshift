@@ -114,7 +114,7 @@ Task 3 is marked to fail in the backlog, so the brief records it as unfinished w
 | Queue a decision with approve and reject for each decision task that starts | Answer a decision for the operator |
 | Fold the operator's resolutions into the brief and print the resolved record | Change the run history while it folds them in |
 | Write a carried backlog holding exactly the unfinished tasks, when the brief joins its backlog exactly, and refuse a brief that records an id twice | Start the next shift by itself |
-| Refuse a malformed or unreadable file with one error line and exit code 2, or exit code 1 for a file nested too deeply to read | Write a partial record or brief from a refused file |
+| Refuse a malformed or unreadable file with one error line and exit code 2, or exit code 1 for a file nested too deeply to read. The error prints the path as given, so a path holding a newline spans more than one line | Write a partial record or brief from a refused file |
 
 ## Related repos
 

@@ -51,9 +51,9 @@ The workers are built in and synthetic. They exist so the queue, the claims, the
 
 ## The queue and the run
 
-The runner registers its workers, stocks the queue, and hands out tasks only through claims. A claim holds a task for exactly one worker under a lease, and the lease expires on a clock the caller injects, never on wall time. A worker that asks for work when nothing is left raises a stockout, which the record counts rather than hiding.
+The runner registers its workers, stocks the queue, and hands out tasks only through claims. A claim holds a task for exactly one worker under a lease, and the lease expires on the clock the run is given. The command line always runs on the deterministic `FakeClock`, which never reads wall time. A library caller may inject another clock, and `SystemClock` reads wall time. A worker that asks for work when nothing is left raises a stockout, which the record counts rather than hiding.
 
-Every task in the backlog appears exactly once in the run record, as finished with its output or unfinished with a reason, and the counts add up to the size of the backlog. Lists are ordered by task id and no wall time is recorded, so the same backlog with the same options always gives byte identical output.
+Every task in the backlog appears exactly once in the run record, as finished with its output or unfinished with a reason, and the counts add up to the size of the backlog. Lists are ordered by task id and no wall time is recorded, so on `FakeClock`, as the command line runs, the same backlog with the same options always gives byte identical output. A library run on a wall clock such as `SystemClock` carries no such guarantee, since its leases and its run window follow wall time.
 
 ### The run window
 
@@ -93,7 +93,7 @@ A run record entry carries no kind and no question, so the next backlog cannot b
 | Status | Meaning |
 |---|---|
 | 0 | The command did its work and printed or wrote its document |
-| 2 | A refusal, with one error line on standard error, or a malformed invocation such as a missing required argument, with the argument error and a usage line on standard error |
+| 2 | A refusal, with one error line on standard error (the path is printed as given, so a path holding a newline spans more than one line), or a malformed invocation such as a missing required argument, with the argument error and a usage line on standard error |
 | 1 or 120 | An output that could not be written or flushed, or an input file nested too deep to read |
 
 ```console
