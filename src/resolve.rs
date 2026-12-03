@@ -6,6 +6,7 @@ use std::path::Path;
 use crate::pyjson::{self, Value};
 use crate::reading::{READER_MAX_DEPTH, ReadError, read_json_file};
 
+/// The two answers a resolution may carry, `approve` and `reject`.
 pub const VERDICTS: [&str; 2] = ["approve", "reject"];
 
 /// A resolutions file or brief record could not be read as recorded.
@@ -36,6 +37,7 @@ pub fn parse_resolutions_entries(data: Value) -> Result<Vec<Value>, ResolutionEr
     ))
 }
 
+/// Read a resolutions file and return its raw resolution entries.
 pub fn read_resolutions_file(path: &Path) -> Result<Vec<Value>, ReadError<ResolutionError>> {
     read_json_file(
         path,

@@ -42,6 +42,98 @@ $ ./target/debug/thirdshift brief --backlog examples/backlog.json
 - stockouts recorded 0
 ```
 
+## Run it
+
+Clone the repository, build it, and work the committed backlog inside a four second window on the run's own clock. Four of the five tasks start before the window closes, and the brief records the fifth as unfinished with the window as its reason.
+
+```sh
+git clone https://github.com/david-engelmann/thirdshift.git
+cd thirdshift
+cargo build --quiet
+./target/debug/thirdshift brief --backlog examples/backlog.json --window-seconds 4
+```
+
+```text
+# Morning brief
+
+## What ran
+
+- task-1 - Sort the synthetic inbox - by worker-1 - finished - completed task-1
+- task-2 - Draft the synthetic summary - by worker-2 - finished - completed task-2
+- task-3 - Rebuild the synthetic index - by worker-1 - unfinished - reason - stub worker could not complete this task
+- task-4 - Approve the synthetic release - by worker-2 - finished
+- task-5 - File the synthetic report - unfinished - reason - the window closed before this item was started
+
+## What it produced
+
+- completed task-1
+- completed task-2
+
+## Decisions queued
+
+- decision-task-4 for item task-4 - Release the synthetic build tonight - answer approve or reject
+
+## Counts
+
+- backlog 5
+- finished 3
+- unfinished 2
+- recorded 5
+
+## Stock
+
+- workers 2
+- stocked at start 5
+- stockouts recorded 0
+
+## Window
+
+- window seconds 4.0
+- elapsed seconds 4.0
+- started 4
+- unstarted 1
+```
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/thirdshift-windowed-brief-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/thirdshift-windowed-brief-light.svg">
+    <img alt="thirdshift morning brief of examples/backlog.json with a four second window, captured from the command above" src="docs/media/thirdshift-windowed-brief-light.svg" width="984">
+  </picture>
+</p>
+
+Task 3 is marked to fail in the backlog, so the brief records it as unfinished with the worker's reason, and task 4 is a decision task, so it finishes by queueing a decision for the operator.
+
+## Scope and boundaries
+
+| thirdshift does | thirdshift does not |
+|---|---|
+| Read a backlog of tasks from one JSON file and work it through built-in synthetic workers | Launch or call a real agent, model, or remote service |
+| Claim each task it starts for one worker under a lease timed by an injected clock | Read wall time or sleep to wait out a lease |
+| Record every task once, as finished with its output or unfinished with its reason | Drop a task or record it twice |
+| Queue a decision with approve and reject for each decision task that starts | Answer a decision for the operator |
+| Fold the operator's resolutions into the brief and print the resolved record | Change the run history while it folds them in |
+| Write a carried backlog holding exactly the unfinished tasks, when the brief joins its backlog exactly, and refuse a brief that records an id twice | Start the next shift by itself |
+| Refuse a malformed or unreadable file with one error line and exit code 2, or exit code 1 for a file nested too deeply to read. The error prints the path as given, so a path holding a newline spans more than one line | Write a partial record or brief from a refused file |
+
+## Related repos
+
+These tools sit beside thirdshift in the same fleet operations group. Each one reads recorded files and works on its own.
+
+- [cuesheet](https://github.com/david-engelmann/cuesheet) lists the actions available to an agent at one decision point, in context, and never executes one.
+- [forkdrift](https://github.com/david-engelmann/forkdrift) tells whether two recorded artifacts that state the same interface diverge, and reconciles the divergences over recorded branch states.
+- [odradek](https://github.com/david-engelmann/odradek) reads a recorded cluster snapshot, sorts its entries into proven zombies and suspects with the evidence for each, and plans a quarantine for a proven zombie.
+- [muda](https://github.com/david-engelmann/muda) charges reverted diffs, redone tasks, and fix-forwards to the instruction that caused them.
+- [paceghost](https://github.com/david-engelmann/paceghost) reads recorded task runs and field days and prints reports over them.
+- [deadheat](https://github.com/david-engelmann/deadheat) races two attempts at the same task and decides the winner from the recorded results.
+
+## Docs
+
+- [How thirdshift works](docs/README.md) covers the backlog, run record, brief, resolutions and carried backlog files, the run window, the five commands, and the exit codes.
+- [examples/](examples/README.md) lists every committed file and the command that writes or reads it.
+- [docs/media/](docs/media/thirdshift-windowed-brief-light.svg) holds a captured run of the windowed brief command shown above.
+- [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
+
 ## Install
 
 Thirdshift is a Rust crate that builds from source with cargo.

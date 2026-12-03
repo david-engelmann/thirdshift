@@ -29,8 +29,10 @@ pub const READER_MAX_DEPTH: usize = 9994;
 /// kinds stay distinct here so the status can follow the kind.
 #[derive(Debug, thiserror::Error)]
 pub enum ReadError<E: std::error::Error> {
+    /// A refusal from the ladder or the tail parse, as the surface error type.
     #[error("{0}")]
     Surface(#[from] E),
+    /// A document nested past the reader ceiling, with the ladder's refusal line.
     #[error("{0}")]
     TooDeep(String),
 }

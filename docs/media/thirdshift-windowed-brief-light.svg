@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="824" viewBox="0 0 984 824" role="img" aria-label="thirdshift morning brief of examples/backlog.json with a four second window, captured from the first run">
+<title>thirdshift morning brief of examples/backlog.json with a four second window, captured from the first run</title>
+<rect width="984" height="824" rx="8" fill="#f7f5f1" stroke="#cfc8bc" stroke-width="1"/>
+<rect width="984" height="8" rx="8" fill="#e6e2da"/>
+<text font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<tspan x="16" y="32" fill="#1a6b32">$ ./target/debug/thirdshift brief --backlog examples/backlog.json --window-seconds 4</tspan>
+<tspan x="16" y="52" fill="#1b1b1b"># Morning brief</tspan>
+<tspan x="16" y="72" fill="#1b1b1b"></tspan>
+<tspan x="16" y="92" fill="#1b1b1b">## What ran</tspan>
+<tspan x="16" y="112" fill="#1b1b1b"></tspan>
+<tspan x="16" y="132" fill="#1b1b1b">- task-1 - Sort the synthetic inbox - by worker-1 - finished - completed task-1</tspan>
+<tspan x="16" y="152" fill="#1b1b1b">- task-2 - Draft the synthetic summary - by worker-2 - finished - completed task-2</tspan>
+<tspan x="16" y="172" fill="#1b1b1b">- task-3 - Rebuild the synthetic index - by worker-1 - unfinished - reason - stub worker could not complete this task</tspan>
+<tspan x="16" y="192" fill="#1b1b1b">- task-4 - Approve the synthetic release - by worker-2 - finished</tspan>
+<tspan x="16" y="212" fill="#1b1b1b">- task-5 - File the synthetic report - unfinished - reason - the window closed before this item was started</tspan>
+<tspan x="16" y="232" fill="#1b1b1b"></tspan>
+<tspan x="16" y="252" fill="#1b1b1b">## What it produced</tspan>
+<tspan x="16" y="272" fill="#1b1b1b"></tspan>
+<tspan x="16" y="292" fill="#1b1b1b">- completed task-1</tspan>
+<tspan x="16" y="312" fill="#1b1b1b">- completed task-2</tspan>
+<tspan x="16" y="332" fill="#1b1b1b"></tspan>
+<tspan x="16" y="352" fill="#1b1b1b">## Decisions queued</tspan>
+<tspan x="16" y="372" fill="#1b1b1b"></tspan>
+<tspan x="16" y="392" fill="#1b1b1b">- decision-task-4 for item task-4 - Release the synthetic build tonight - answer approve or reject</tspan>
+<tspan x="16" y="412" fill="#1b1b1b"></tspan>
+<tspan x="16" y="432" fill="#1b1b1b">## Counts</tspan>
+<tspan x="16" y="452" fill="#1b1b1b"></tspan>
+<tspan x="16" y="472" fill="#1b1b1b">- backlog 5</tspan>
+<tspan x="16" y="492" fill="#1b1b1b">- finished 3</tspan>
+<tspan x="16" y="512" fill="#1b1b1b">- unfinished 2</tspan>
+<tspan x="16" y="532" fill="#1b1b1b">- recorded 5</tspan>
+<tspan x="16" y="552" fill="#1b1b1b"></tspan>
+<tspan x="16" y="572" fill="#1b1b1b">## Stock</tspan>
+<tspan x="16" y="592" fill="#1b1b1b"></tspan>
+<tspan x="16" y="612" fill="#1b1b1b">- workers 2</tspan>
+<tspan x="16" y="632" fill="#1b1b1b">- stocked at start 5</tspan>
+<tspan x="16" y="652" fill="#1b1b1b">- stockouts recorded 0</tspan>
+<tspan x="16" y="672" fill="#1b1b1b"></tspan>
+<tspan x="16" y="692" fill="#1b1b1b">## Window</tspan>
+<tspan x="16" y="712" fill="#1b1b1b"></tspan>
+<tspan x="16" y="732" fill="#1b1b1b">- window seconds 4.0</tspan>
+<tspan x="16" y="752" fill="#1b1b1b">- elapsed seconds 4.0</tspan>
+<tspan x="16" y="772" fill="#1b1b1b">- started 4</tspan>
+<tspan x="16" y="792" fill="#1b1b1b">- unstarted 1</tspan>
+</text>
+</svg>
